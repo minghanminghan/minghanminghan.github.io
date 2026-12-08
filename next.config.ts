@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // no projects index page; old links go home
+      { source: "/projects", destination: "/", permanent: false },
       {
         source: "/projects/ascii-art",
         destination: "/ascii-art.html",
