@@ -6,8 +6,9 @@ import { DIFFUSION_TEXT } from "./diffusionText"
 const MASK = "[mask]"
 const BLOCK = 24     // tokens per block
 const STEPS = 8      // denoise steps per block
-const TICK = 90     // ms per step
+const TICK = 135    // ms per step
 const HOLD = 60000   // ms to show the full page before it masks again
+const PAUSE = 5000   // ms to wait after the last word of the text decodes, before the text loops
 const MIN_SEG = 8    // free runs narrower than this (in chars) stay empty; fits "[mask]" with room
 const GAP = 2        // min clear space (in chars) on every side of an obstacle
 const JUSTIFY_MAX = 2 // most extra space (in chars) justify adds per gap; past it the run stays ragged
@@ -41,13 +42,15 @@ export default function DiffusionBackground() {
     const after: { seg: number; x: number }[] = [] // flow cursor after each token
     let visible = 0
     let offset = 0 // word index of token 0; moves on each loop so the text continues
-    let block = 0
+    let start = 0 // current block is toks[start, end)
+    let end = 0
     let step = 0
     let masked: number[] = []
     let done = false
     let timer = 0
 
     const wordAt = (i: number) => words[(offset + i) % words.length]
+    const toLast = (i: number) => words.length - 1 - (offset + i) % words.length // tokens from i to the text's last word
 
     const setText = (t: Tok, text: string) => { t.text = text; t.el.textContent = text }
 
@@ -144,14 +147,14 @@ export default function DiffusionBackground() {
       trim()
     }
 
-    const range = () => toks.slice(block * BLOCK, Math.min((block + 1) * BLOCK, visible))
+    const range = () => toks.slice(start, Math.min(end, visible))
 
     const startBlock = () => {
       if (!visible) { // no layout yet (page not sized): try again soon, not after HOLD
         timer = window.setTimeout(startBlock, 250)
         return
       }
-      if (block * BLOCK >= visible) {
+      if (start >= visible) {
         // done: decode anything left (hidden tokens too), so the hold never shows a mask
         done = true
         toks.forEach((t, i) => { if (t.text === MASK) setText(t, wordAt(i)) })
@@ -159,8 +162,10 @@ export default function DiffusionBackground() {
         timer = window.setTimeout(restart, HOLD)
         return
       }
+      // a block never runs past the text's last word, so the text ends cleanly before it loops
+      end = Math.min(start + BLOCK, visible, start + toLast(start) + 1)
       range().forEach(t => t.el.classList.add("blk"))
-      masked = range().map((_, j) => block * BLOCK + j)
+      masked = range().map((_, j) => start + j)
       step = 0
       timer = window.setTimeout(tick, TICK)
     }
@@ -174,14 +179,16 @@ export default function DiffusionBackground() {
         setText(t, wordAt(i))
         t.el.classList.add("new") // plays the flash once; restart removes it
       }
-      place(block * BLOCK)
+      place(start)
       if (masked.length) {
         timer = window.setTimeout(tick, TICK)
         return
       }
       toks.forEach(t => t.el.classList.remove("blk"))
-      block++
-      timer = window.setTimeout(startBlock, TICK)
+      // a block that ends on the text's last word ends a full pass: wait before it loops
+      const pause = toLast(end - 1) === 0
+      start = end
+      timer = window.setTimeout(startBlock, pause ? PAUSE : TICK)
     }
 
     const restart = () => {
@@ -190,7 +197,7 @@ export default function DiffusionBackground() {
       toks.forEach(t => { setText(t, MASK); t.el.classList.remove("new") })
       place(0)
       trim()
-      block = 0
+      start = 0
       startBlock()
     }
 
