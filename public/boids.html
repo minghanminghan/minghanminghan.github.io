@@ -3,35 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boids</title>
+<meta name="color-scheme" content="light">
+<title>boids</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: system-ui, sans-serif; }
+  /* matches the main site: light mode only, black on white, 1px borders */
+  :root { --background: #ffffff; --foreground: #000000; color-scheme: light; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: var(--background); color: var(--foreground);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
   canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   #panel {
-    position: fixed; top: 12px; left: 12px; width: 230px; padding: 12px 14px;
-    background: rgba(15, 22, 45, .8); color: #dbe4ff; border: 1px solid #2a3669;
-    border-radius: 10px; backdrop-filter: blur(6px); font-size: 13px;
+    position: fixed; top: 12px; left: 12px; width: 250px; padding: 12px 16px;
+    background: var(--background); border: 1px solid var(--foreground); font-size: 13px;
   }
+  #panel nav { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+  #panel a { color: inherit; text-decoration: none; }
+  #panel a:hover span { text-decoration: underline; }
   #panel label { display: flex; justify-content: space-between; margin-top: 8px; }
-  #panel output { color: #7fd1ff; font-variant-numeric: tabular-nums; }
-  #panel input[type=range] { width: 100%; margin: 2px 0 0; accent-color: #7fd1ff; }
-  #panel h1 { margin: 0 0 2px; font-size: 14px; letter-spacing: .05em; }
+  #panel output { font-variant-numeric: tabular-nums; }
+  #panel input[type=range] { width: 100%; margin: 2px 0 0; accent-color: var(--foreground); }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="panel">
-  <h1>BOIDS</h1>
+  <nav>
+    <a href="/projects/visualizations">[&nbsp;<span>back</span>&nbsp;]</a>
+    <span>boids</span>
+  </nav>
   <div id="bars"></div>
 </div>
 
 <script>
 const params = {
-  separation: { label: 'Separation',        min: 0, max: 3,   step: 0.05, value: 1.5 },
-  mouse:      { label: 'Mouse avoidance',   min: 0, max: 5,   step: 0.1,  value: 3 },
-  cohesion:   { label: 'Cohesion',          min: 0, max: 3,   step: 0.05, value: 1 },
-  alignment:  { label: 'Alignment',         min: 0, max: 3,   step: 0.05, value: 1.5 },
-  population: { label: 'Population',        min: 1, max: 600, step: 1,    value: 250 },
+  separation: { label: 'separation',        min: 0, max: 3,   step: 0.05, value: 1.5 },
+  mouse:      { label: 'mouse avoidance',   min: 0, max: 5,   step: 0.1,  value: 3 },
+  cohesion:   { label: 'cohesion',          min: 0, max: 3,   step: 0.05, value: 1 },
+  alignment:  { label: 'alignment',         min: 0, max: 3,   step: 0.05, value: 1.5 },
+  population: { label: 'population',        min: 1, max: 600, step: 1,    value: 250 },
 };
 
 const bars = document.getElementById('bars');
@@ -147,21 +161,21 @@ function step() {
 }
 
 function draw() {
-  ctx.fillStyle = '#000';
+  ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, W, H);
   ctx.lineWidth = 1;
   for (const b of boids) {
-    ctx.fillStyle = '#fff';
+    ctx.fillStyle = '#000';
     ctx.fillRect(b.x - SIZE / 2, b.y - SIZE / 2, SIZE, SIZE);
     // Direction line: velocity scaled up so it is visible.
-    ctx.strokeStyle = '#fff';
+    ctx.strokeStyle = '#000';
     ctx.beginPath();
     ctx.moveTo(b.x, b.y);
     ctx.lineTo(b.x + b.vx * SIZE, b.y + b.vy * SIZE);
     ctx.stroke();
   }
   if (mouse.active) {
-    ctx.strokeStyle = 'rgba(255, 120, 120, .5)';
+    ctx.strokeStyle = 'rgba(0, 0, 0, .3)';
     ctx.beginPath(); ctx.arc(mouse.x, mouse.y, MOUSE_DIST, 0, Math.PI * 2); ctx.stroke();
   }
 }

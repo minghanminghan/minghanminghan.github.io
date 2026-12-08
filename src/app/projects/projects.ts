@@ -1,8 +1,11 @@
-// Add a project: one entry here, plus an optional media file in public/projects/.
-export type Media = { kind: "image" | "video"; src: string }
-export type Project = { name: string; desc?: string; href: string; media?: Media }
+// Add a project: one entry here. It shows in the side nav under "projects".
+// A project with an href under /projects/ gets a page there, from content/projects/<slug>.md.
+export type Project = { name: string; href: string }
 
 export const projects: Project[] = [
-  { name: "jev-demo", href: "/jev-demo" },
-  { name: "ascii-art", href: "/ascii-art.html" },
+  { name: "the birds", href: "/projects/the-birds" },
+  { name: "jev demo", href: "/jev-demo" },
+  { name: "visualizations", href: "/projects/visualizations" },
 ]
+
+export const slugOf = (s: string) => s.split("/").pop()!.replaceAll(" ", "-")

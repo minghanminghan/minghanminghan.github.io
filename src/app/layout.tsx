@@ -1,14 +1,14 @@
 import "./globals.css"
-import { Figtree } from "next/font/google"
+import { JetBrains_Mono } from "next/font/google"
 import { ThemeProvider } from "./context/ThemeContext"
 
-import SideBar from "./ui/SideBar"
-import TextBackground from "./ui/TextBackground"
-import TopNav from "./ui/TopNav"
+import ThemeToggle from "./ui/ThemeToggle"
+import SideNav from "./ui/SideNav"
+import DiffusionBackground from "./ui/DiffusionBackground"
 
-const figtree = Figtree({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  fallback: ["system-ui", "sans-serif"],
+  fallback: ["ui-monospace", "monospace"],
 })
 
 export default function RootLayout({
@@ -18,16 +18,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={figtree.className}>
+      {/* relative + min-h-screen: the background layer covers the whole page and scrolls with it */}
+      <body className={`${jetbrainsMono.className} relative min-h-screen`}>
         <ThemeProvider>
-          <TextBackground/>
-          <div className="m-6 md:m-0 md:px-20 md:py-6 gap-3 md:gap-25 flex flex-col md:flex-row md:h-screen">
-            <SideBar/>
-            <div className="flex-1 min-w-0 md:overflow-y-auto flex flex-col items-center gap-6 md:gap-10 pt-6 text-lg md:text-2xl">
-              <TopNav/>
+          <DiffusionBackground/>
+          {/* lg+: nav | content | empty spacer. Side columns match, so content stays centered. */}
+          {/* `shell`: markdown pages lock it to the viewport (globals.css) */}
+          <div className="shell px-6 pt-10 pb-3 lg:px-0 lg:pt-8 lg:pb-0 lg:min-h-screen flex flex-col gap-6 lg:grid lg:grid-cols-[var(--nav-w)_minmax(0,1fr)_var(--nav-w)] lg:gap-0">
+            <SideNav/>
+            <main className="min-w-0 min-h-0 flex-1 lg:py-6 flex flex-col items-center gap-6 md:gap-10 text-lg md:text-2xl">
               {children}
-            </div>
+            </main>
+            <div aria-hidden className="hidden lg:block"/>
           </div>
+          <ThemeToggle/>
         </ThemeProvider>
       </body>
     </html>

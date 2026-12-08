@@ -2,31 +2,59 @@
 <html>
 <head>
   <meta charset="UTF-8" />
-  <title>ASCII Webcam</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>ascii art</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
   <style>
+    /* matches the main site: light mode only, black on white, 1px borders */
     :root {
       --ascii-font-size: 12px;
+      --background: #ffffff;
+      --foreground: #000000;
+      color-scheme: light;
     }
     body {
-      background: #000;
-      color: #fff;
+      background: var(--background);
+      color: var(--foreground);
       margin: 0;
+      padding: 12px 24px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      font-family: monospace;
+      gap: 16px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 16px;
     }
-    form {
-        margin-top: 10px;
+    nav, form {
+      border: 1px solid var(--foreground);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 24px;
     }
-    label {
-        color: #fff;
+    a { color: inherit; text-decoration: none; }
+    a:hover span { text-decoration: underline; }
+    input {
+      font: inherit;
+      color: inherit;
+      background: var(--background);
+      border: 1px solid var(--foreground);
+      border-radius: 0;
+      padding: 4px 8px;
+      max-width: 100%;
     }
+    input:focus { outline: 1px solid var(--foreground); outline-offset: 1px; }
     #ascii-container {
       resize: both;
-      overflow: auto;
-      border: 1px solid #555;
+      /* hidden + contain: the text can never add scrollbars or change the box size,
+         so the grid computed from clientWidth/Height stays the same each frame */
+      overflow: hidden;
+      contain: strict;
+      border: 1px solid var(--foreground);
       width: 1000px;
       height: 1000px;
       max-width: 90vw;
@@ -46,8 +74,13 @@
   </style>
 </head>
 <body>
+  <nav>
+    <a href="/projects/visualizations">[&nbsp;<span>back</span>&nbsp;]</a>
+    <span>ascii art</span>
+  </nav>
+
   <form id="ramp-form">
-    <label for="chars">ASCII Ramp (dark → light): </label>
+    <label for="chars">ramp (dark → light)</label>
     <input type="text" id="chars" value="@%#*+=-:. " size="40" />
   </form>
 
@@ -145,7 +178,7 @@
     }
 
     start().catch(err => {
-      asciiEl.textContent = "Camera error: " + err.message;
+      asciiEl.textContent = "camera error: " + err.message;
     });
   </script>
 </body>

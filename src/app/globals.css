@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f2e8d5;
-  --foreground: #171717;
-  --bubble-bg: #faf1e0;
+  --nav-w: 16rem; /* side nav width; the right spacer uses it too */
+  --background: #ffffff;
+  --foreground: #000000;
+  --bubble-bg: #ffffff;
 }
 
 .dark {
-  --background: #2a2318;
-  --foreground: #eeeeee;
-  --bubble-bg: #393127;
+  --background: #000000;
+  --foreground: #ffffff;
+  --bubble-bg: #000000;
 }
 
 body {
@@ -17,6 +18,56 @@ body {
   background: var(--background);
 }
 
+/* DiffusionBackground: faint tokens, a tinted current block, a short flash on each new token */
+.diffusion-bg {
+  color: color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+.diffusion-bg span {
+  position: absolute;
+  white-space: pre;
+}
+.diffusion-bg .blk {
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+/* an animation, not a transition: a transition on inherited color lags a theme switch */
+.diffusion-bg .new {
+  animation: diffusion-flash 0.6s ease-out;
+}
+@keyframes diffusion-flash {
+  from { color: color-mix(in srgb, var(--foreground) 50%, transparent); }
+}
+
 .hover\:underline:hover {
   text-decoration: underline;
 }
+
+/* Markdown box (ui/MarkdownPage.tsx). Preflight strips element styles, so add the basics back. */
+.md { font-size: 1rem; line-height: 1.7; }
+@media (min-width: 768px) { .md { font-size: 1.125rem; } }
+.md > * + * { margin-top: 1em; }
+.md h1 { font-size: 1.6em; font-weight: 700; line-height: 1.25; }
+.md h2 { font-size: 1.3em; font-weight: 700; margin-top: 1.5em; }
+.md h3 { font-size: 1.1em; font-weight: 700; margin-top: 1.25em; }
+.md a { text-decoration: underline; }
+.md ul { list-style: disc; padding-left: 1.5em; }
+.md ol { list-style: decimal; padding-left: 1.5em; }
+.md li + li { margin-top: 0.25em; }
+.md blockquote { border-left: 2px solid var(--foreground); padding-left: 1em; opacity: 0.8; }
+.md code { font-size: 0.9em; background: color-mix(in srgb, var(--foreground) 8%, transparent); padding: 0.1em 0.3em; }
+.md pre { overflow-x: auto; padding: 0.75em 1em; background: color-mix(in srgb, var(--foreground) 8%, transparent); }
+.md pre code { background: none; padding: 0; }
+.md hr { border: 0; border-top: 1px solid var(--foreground); }
+.md img { max-width: 100%; }
+.md table { border-collapse: collapse; }
+.md th, .md td { border: 1px solid var(--foreground); padding: 0.25em 0.6em; }
+
+/* Markdown pages: lock the page to the viewport so only the markdown box scrolls.
+   Bottom padding matches the gap above the box (mobile: the gap-6 under the nav; lg: pt-8 + main py-6).
+   Unlayered CSS, so it wins over the Tailwind utilities on .shell. */
+.shell:has(.md-page) { height: 100dvh; min-height: 0; padding-bottom: 1.5rem; }
+@media (min-width: 64rem) {
+  .shell:has(.md-page) { padding-bottom: 2rem; grid-template-rows: minmax(0, 1fr); }
+}
+/* the box still scrolls, just without a visible scroll bar */
+.md { scrollbar-width: none; }
+.md::-webkit-scrollbar { display: none; }
