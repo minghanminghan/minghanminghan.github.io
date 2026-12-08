@@ -5,6 +5,11 @@ import { ThemeProvider } from "./context/ThemeContext"
 import ThemeToggle from "./ui/ThemeToggle"
 import SideNav from "./ui/SideNav"
 import DiffusionBackground from "./ui/DiffusionBackground"
+import { MAX_TOK, MERGES, tokenize } from "./ui/bpe"
+import { DIFFUSION_TEXT } from "./ui/diffusionText"
+
+// tokenized once on the server, not in every visitor's browser
+const TOKENS = tokenize(DIFFUSION_TEXT, MERGES, MAX_TOK)
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -21,7 +26,7 @@ export default function RootLayout({
       {/* relative + min-h-screen: the background layer covers the whole page and scrolls with it */}
       <body className={`${jetbrainsMono.className} relative min-h-screen`}>
         <ThemeProvider>
-          <DiffusionBackground/>
+          <DiffusionBackground tokens={TOKENS}/>
           {/* lg+: nav | content | empty spacer. Side columns match, so content stays centered. */}
           {/* `shell`: markdown pages lock it to the viewport (globals.css) */}
           <div className="shell px-6 pt-10 pb-3 lg:px-0 lg:pt-8 lg:pb-0 lg:min-h-screen flex flex-col gap-6 lg:grid lg:grid-cols-[var(--nav-w)_minmax(0,1fr)_var(--nav-w)] lg:gap-0">

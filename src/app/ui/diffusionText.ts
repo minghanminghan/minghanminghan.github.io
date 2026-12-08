@@ -1,3 +1,3 @@
-// Text the background decodes, split on whitespace into tokens. It loops when the screen holds more.
+// Text the background decodes, cut into BPE tokens (bpe.ts). It loops when the screen holds more.
 // Placeholder until the real text is pasted in.
 export const DIFFUSION_TEXT = "Nice to meet you! I'm Andrew. Currently I'm a software engineer at Disney building customer experience solutions for Disney+ and Hulu. I believe that creating software is a joy that everyone deserves to experience. In my own time I enjoy working on projects that expose me to new concepts, a few of which are shown here. Recently I've been working on: mechanistic interpretability research with the New York Machine Learning Research Guild, building a robot arm, and teaching a bot to play Slay the Spire 2. Feel free to reach out at andrewjiang6789@gmail.com!"

@@ -42,7 +42,8 @@ body {
 }
 
 /* Markdown box (ui/MarkdownPage.tsx). Preflight strips element styles, so add the basics back. */
-.md { font-size: 1rem; line-height: 1.7; }
+.md { font-size: 0.875rem; line-height: 1.7; }
+@media (min-width: 640px) { .md { font-size: 1rem; } }
 @media (min-width: 768px) { .md { font-size: 1.125rem; } }
 .md > * + * { margin-top: 1em; }
 .md h1 { font-size: 1.6em; font-weight: 700; line-height: 1.25; }
