@@ -1,5 +1,10 @@
 import type { NextConfig } from "next";
 
+// The crow and sparrow demos are their own Vercel projects, built with NEXT_PUBLIC_DEMO=1 and a
+// basePath of /crow or /sparrow. They keep all data in the visitor's browser.
+const CROW_DEMO = process.env.CROW_DEMO_URL ?? "https://crow-demo.vercel.app";
+const SPARROW_DEMO = process.env.SPARROW_DEMO_URL ?? "https://sparrow-demo.vercel.app";
+
 const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname
@@ -20,7 +25,11 @@ const nextConfig: NextConfig = {
       {
         source: "/jev-demo/:path*",
         destination: "https://jev-demo-mu.vercel.app/jev-demo/:path*"
-      }
+      },
+      { source: "/crow", destination: `${CROW_DEMO}/crow` },
+      { source: "/crow/:path*", destination: `${CROW_DEMO}/crow/:path*` },
+      { source: "/sparrow", destination: `${SPARROW_DEMO}/sparrow` },
+      { source: "/sparrow/:path*", destination: `${SPARROW_DEMO}/sparrow/:path*` }
     ];
   },
   async redirects() {
