@@ -1,5 +1,5 @@
 import "./globals.css"
-import { JetBrains_Mono } from "next/font/google"
+import { IBM_Plex_Mono } from "next/font/google"
 import { ThemeProvider } from "./context/ThemeContext"
 
 import ThemeToggle from "./ui/ThemeToggle"
@@ -11,7 +11,8 @@ import { DIFFUSION_TEXT } from "./ui/diffusionText"
 // tokenized once on the server, not in every visitor's browser
 const TOKENS = tokenize(DIFFUSION_TEXT, MERGES, MAX_TOK)
 
-const jetbrainsMono = JetBrains_Mono({
+const plexMono = IBM_Plex_Mono({
+  weight: ["400", "700"],
   subsets: ["latin"],
   fallback: ["ui-monospace", "monospace"],
 })
@@ -24,7 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       {/* relative + min-h-screen: the background layer covers the whole page and scrolls with it */}
-      <body className={`${jetbrainsMono.className} relative min-h-screen`}>
+      <body className={`${plexMono.className} relative min-h-screen`}>
         <ThemeProvider>
           <DiffusionBackground tokens={TOKENS}/>
           {/* lg+: nav | content | empty spacer. Side columns match, so content stays centered. */}
