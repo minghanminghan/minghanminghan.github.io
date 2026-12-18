@@ -7,25 +7,25 @@ productivity tools to track and automate personal work
 
 node-based whiteboard app ([try the demo](/crow))
 
-![Crow screenshot](/crow.png)
+![Crow screenshot](/crow.webp)
 
 
 ### [sparrow](https://github.com/andrew-personal-software/sparrow)
 
 task tracker and kanban board ([try the demo](/sparrow))
 
-![Sparrow screenshot](/sparrow.png)
+![Sparrow screenshot](/sparrow.webp)
 
 
 ### [budgie](https://github.com/andrew-personal-software/budgie)
 
 personal feed for newsletters, blogs, and youtube videos
 
-![Budgie screenshot](/budgie.png)
+![Budgie screenshot](/budgie.webp)
 
 
 ### [hawk](https://github.com/andrew-personal-software/hawk)
 
 service registry, deploy management, monitoring and alerts
 
-![Hawk screenshot](/hawk.png)
+![Hawk screenshot](/hawk.webp)
