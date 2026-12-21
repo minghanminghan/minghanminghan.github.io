@@ -1,4 +1,5 @@
 import "./globals.css"
+import type { Metadata } from "next"
 import { IBM_Plex_Mono } from "next/font/google"
 import { ThemeProvider } from "./context/ThemeContext"
 
@@ -7,6 +8,9 @@ import SideNav from "./ui/SideNav"
 import DiffusionBackground from "./ui/DiffusionBackground"
 import { MAX_TOK, MERGES, tokenize } from "./ui/bpe"
 import { DIFFUSION_TEXT } from "./ui/diffusionText"
+
+// every page uses this tab title
+export const metadata: Metadata = { title: "Andrew Jiang" }
 
 // tokenized once on the server, not in every visitor's browser
 const TOKENS = tokenize(DIFFUSION_TEXT, MERGES, MAX_TOK)
