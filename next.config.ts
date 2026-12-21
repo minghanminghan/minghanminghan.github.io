@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 // basePath of /crow, /sparrow or /budgie. They keep all data in the visitor's browser.
 const CROW_DEMO = process.env.CROW_DEMO_URL ?? "https://crow-phi-pink.vercel.app";
 const SPARROW_DEMO = process.env.SPARROW_DEMO_URL ?? "https://sparrow-khaki.vercel.app";
-const BUDGIE_DEMO = process.env.BUDGIE_DEMO_URL ?? "https://budgie-2khsiayn3-minghanminghans-projects.vercel.app";
+const BUDGIE_DEMO = process.env.BUDGIE_DEMO_URL ?? "https://budgie-sepia.vercel.app";
 
 const nextConfig: NextConfig = {
   turbopack: {
