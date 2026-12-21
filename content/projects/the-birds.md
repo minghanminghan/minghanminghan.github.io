@@ -15,4 +15,4 @@ task tracker and kanban board ([try the demo](/sparrow "demo"))
 
 ### [budgie](https://github.com/andrew-personal-software/budgie)
 
-personal feed for newsletters, blogs, and youtube videos
+personal feed for newsletters, blogs, and youtube videos ([try the demo](/budgie "demo"))
