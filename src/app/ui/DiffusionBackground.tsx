@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import { MAX_TOK, type Token } from "./bpe"
+import { BOX_MOVED } from "./MovableBox"
 
 const MASK = "[mask]"
 const BLOCK = 24     // tokens per block
@@ -285,6 +286,7 @@ export default function DiffusionBackground({ tokens }: { tokens: Token[] }) {
     observe()
     mo.observe(document.body, { childList: true, subtree: true })
     window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener(BOX_MOVED, schedule) // a dragged box moves without a size change
     document.fonts.ready.then(schedule)
     if (!reduce) startBlock()
 
@@ -295,6 +297,7 @@ export default function DiffusionBackground({ tokens }: { tokens: Token[] }) {
       ro.disconnect()
       mo.disconnect()
       window.removeEventListener("scroll", schedule)
+      window.removeEventListener(BOX_MOVED, schedule)
       root.replaceChildren()
     }
   }, [tokens])
