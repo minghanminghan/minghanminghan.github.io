@@ -1,0 +1,35 @@
+---
+// One nav row: a 2-char star column ("* " when current), then the label. A row with no href is a
+// button that opens its children (scripts/sideNav.ts). `compact` drops the star column: the star
+// hangs left of the label instead (in the gap), so the label never moves.
+// Only this site's own pages swap client-side; other paths (demos, static files) load in full.
+type Props = { name: string; href?: string; active?: boolean; compact?: boolean }
+const { name, href, active = false, compact = false } = Astro.props
+
+const cls = "relative flex [&:hover_span:last-child]:underline"
+const external = href !== undefined && !href.startsWith("/")
+const route = href === "/" || href?.startsWith("/projects/")
+---
+
+{href ? (
+  <a
+    href={href}
+    class={cls}
+    aria-current={active ? "page" : undefined}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+    data-astro-reload={!external && !route ? "" : undefined}
+  >
+    {compact
+      ? active && <span aria-hidden="true" class="absolute right-full mr-[0.25ch] font-bold">*</span>
+      : <span class="whitespace-pre font-bold">{active ? "* " : "  "}</span>}
+    <span class="text-nowrap font-bold">{name}</span>
+  </a>
+) : (
+  <button type="button" data-nav-toggle aria-expanded="false" class={`${cls} cursor-pointer`}>
+    {compact
+      ? active && <span aria-hidden="true" class="absolute right-full mr-[0.25ch] font-bold">*</span>
+      : <span class="whitespace-pre font-bold">{active ? "* " : "  "}</span>}
+    <span class="text-nowrap font-bold">{name}</span>
+  </button>
+)}

@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* only the Latin subset, in the two weights the site uses (woff2 only) */
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-700.css";
 
 :root {
   --nav-w: 16rem; /* side nav width; the right spacer uses it too */
@@ -14,6 +17,7 @@
 }
 
 body {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
   color: var(--foreground);
   background: var(--background);
 }
@@ -41,11 +45,11 @@ body {
   text-decoration: underline;
 }
 
-/* Markdown box (ui/MarkdownPage.tsx). Preflight strips element styles, so add the basics back. */
+/* Markdown box (components/MarkdownBox.astro). Preflight strips element styles, so add the basics back. */
 .md { font-size: 0.875rem; line-height: 1.7; }
 @media (min-width: 640px) { .md { font-size: 1rem; } }
 @media (min-width: 768px) { .md { font-size: 1.125rem; } }
-.md-body > * + * { margin-top: 1em; } /* .md-body: DemoBox's wrapper inside .md */
+.md-body > * + * { margin-top: 1em; } /* .md-body: the markdown wrapper inside .md (hidden while a demo is open) */
 .md h1 { font-size: 1.6em; font-weight: 700; line-height: 1.25; }
 .md h2 { font-size: 1.3em; font-weight: 700; margin-top: 1.5em; }
 .md h3 { font-size: 1.1em; font-weight: 700; margin-top: 1.25em; }

@@ -1,0 +1,23 @@
+---
+import type { MarkdownInstance } from "astro"
+import Base from "../../layouts/Base.astro"
+import MarkdownBox from "../../components/MarkdownBox.astro"
+import { projects, slugOf } from "../../lib/projects"
+
+// Page content comes from content/projects/<slug>.md, made into HTML at build time.
+export function getStaticPaths() {
+  const files = import.meta.glob<MarkdownInstance<Record<string, unknown>>>("../../../content/projects/*.md", { eager: true })
+  return projects.filter(p => p.href.startsWith("/projects/")).map(p => {
+    const slug = slugOf(p.href)
+    const md = files[`../../../content/projects/${slug}.md`]
+    if (!md) throw new Error(`no content/projects/${slug}.md for project "${p.name}"`)
+    return { params: { slug }, props: { md } }
+  })
+}
+
+const { Content } = Astro.props.md
+---
+
+<Base>
+  <MarkdownBox><Content/></MarkdownBox>
+</Base>

@@ -1,0 +1,15 @@
+<!-- eyes in the bottom-left corner; click to switch light/dark -->
+<div
+  id="theme-toggle"
+  transition:persist
+  role="button"
+  tabindex="0"
+  aria-label="Switch light or dark theme"
+  data-bg-avoid
+  class="fixed bottom-6 left-10 z-40 cursor-pointer w-12 h-12 md:w-20 md:h-20"
+>
+  <canvas class="h-full w-full"></canvas>
+</div>
+<script>
+  import "../scripts/theme"
+</script>
