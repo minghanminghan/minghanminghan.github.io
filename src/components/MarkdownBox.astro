@@ -1,0 +1,16 @@
+---
+// The outlined markdown box. It sits in the middle of the free space and grows out from there;
+// once it is full height it scrolls, and the page does not (md-page in global.css).
+// It moves and resizes (scripts/movable.ts), and opens `data-demo` links inside it (scripts/demoBox.ts).
+---
+
+<div class="md-page w-full flex-1 min-h-0 px-8 md:px-16 flex justify-center items-center">
+  <article
+    data-bg-avoid
+    data-movable
+    data-demo-box
+    class="md w-full max-w-3xl max-h-full overflow-y-auto overscroll-contain border border-[var(--foreground)] bg-[var(--bubble-bg)] px-6 py-5 md:px-8 md:py-6"
+  >
+    <div class="md-body"><slot/></div>
+  </article>
+</div>

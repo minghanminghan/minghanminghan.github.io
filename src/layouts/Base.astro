@@ -1,0 +1,52 @@
+---
+import "../styles/global.css"
+import { ClientRouter } from "astro:transitions"
+import font400 from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url"
+import SideNav from "../components/SideNav.astro"
+import ThemeToggle from "../components/ThemeToggle.astro"
+import DiffusionBackground from "../components/DiffusionBackground.astro"
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <!-- every page uses this tab title -->
+    <title>Andrew Jiang</title>
+    <link rel="preload" href={font400} as="font" type="font/woff2" crossorigin/>
+    <!-- set the theme before the first paint, and on each client-side page swap -->
+    <script is:inline>
+      (() => {
+        const apply = root => {
+          const t = localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+          root.classList.remove("light", "dark")
+          root.classList.add(t)
+        }
+        apply(document.documentElement)
+        document.addEventListener("astro:before-swap", e => apply(e.newDocument.documentElement))
+      })()
+    </script>
+    <!-- client-side page swaps: the background and the eyes stay as they are across pages -->
+    <ClientRouter/>
+  </head>
+  <!-- relative + min-h-screen: the background layer covers the whole page and scrolls with it -->
+  <body class="relative min-h-screen">
+    <DiffusionBackground/>
+    <!-- lg+: nav | content | empty spacer. Side columns match, so content stays centered. -->
+    <!-- `shell`: markdown pages lock it to the viewport (global.css) -->
+    <div class="shell px-6 pt-10 pb-3 lg:px-0 lg:pt-8 lg:pb-0 lg:min-h-screen flex flex-col gap-6 lg:grid lg:grid-cols-[var(--nav-w)_minmax(0,1fr)_var(--nav-w)] lg:gap-0">
+      <SideNav/>
+      <main class="min-w-0 min-h-0 flex-1 lg:py-6 flex flex-col items-center gap-6 md:gap-10 text-lg md:text-2xl">
+        <slot/>
+      </main>
+      <div aria-hidden="true" class="hidden lg:block"></div>
+    </div>
+    <ThemeToggle/>
+    <script>
+      import "../scripts/movable"
+      import "../scripts/sideNav"
+      import "../scripts/demoBox"
+    </script>
+  </body>
+</html>

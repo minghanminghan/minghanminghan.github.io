@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/projects", "destination": "/", "permanent": false },
+    { "source": "/projects/ascii-art", "destination": "/ascii-art.html", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/jev-demo", "destination": "https://jev-demo-mu.vercel.app/jev-demo" },
+    { "source": "/jev-demo/:path*", "destination": "https://jev-demo-mu.vercel.app/jev-demo/:path*" },
+    { "source": "/crow", "destination": "https://crow-phi-pink.vercel.app/crow" },
+    { "source": "/crow/:path*", "destination": "https://crow-phi-pink.vercel.app/crow/:path*" },
+    { "source": "/sparrow", "destination": "https://sparrow-khaki.vercel.app/sparrow" },
+    { "source": "/sparrow/:path*", "destination": "https://sparrow-khaki.vercel.app/sparrow/:path*" },
+    { "source": "/budgie", "destination": "https://budgie-sepia.vercel.app/budgie" },
+    { "source": "/budgie/:path*", "destination": "https://budgie-sepia.vercel.app/budgie/:path*" }
+  ]
+}

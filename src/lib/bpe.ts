@@ -45,3 +45,14 @@ export function tokenize(text: string, merges: number, maxLen: number): Token[] 
     return ps.map((t, k) => ({ text: t, first: k === 0, last: k === ps.length - 1 }))
   })
 }
+
+// Compact text form for the page: tokens of a word joined by "|", words by " ".
+// About the size of the text itself, where JSON of the tokens is ten times that.
+export const pack = (tokens: Token[]) =>
+  tokens.map(t => (t.first ? "" : "|") + t.text + (t.last ? " " : "")).join("").trimEnd()
+
+export const unpack = (s: string): Token[] =>
+  s.split(" ").filter(Boolean).flatMap(w => {
+    const ps = w.split("|")
+    return ps.map((text, k) => ({ text, first: k === 0, last: k === ps.length - 1 }))
+  })

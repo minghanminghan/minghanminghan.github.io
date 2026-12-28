@@ -1,34 +1,26 @@
 {
   "name": "minghanminghan.github.io",
   "version": "0.1.0",
+  "type": "module",
+  "private": true,
   "engines": {
     "node": ">=22.0.0"
   },
-  "homepage": "https://minghanminghan.github.io",
-  "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "^4.1.18",
-    "next": "^16.1.6",
-    "postcss": "^8.5.6",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "react-markdown": "^10.1.0",
-    "tailwindcss": "^4.1.18",
-    "undici": "^8.2.0"
+    "@astrojs/markdown-satteri": "0.5.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "15.5.2",
-    "typescript": "^5"
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

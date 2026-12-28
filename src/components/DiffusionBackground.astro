@@ -1,0 +1,19 @@
+---
+import { MAX_TOK, MERGES, pack, tokenize } from "../lib/bpe"
+import { DIFFUSION_TEXT } from "../lib/diffusionText"
+
+// tokenized once at build time, not in every visitor's browser
+const tokens = pack(tokenize(DIFFUSION_TEXT, MERGES, MAX_TOK))
+---
+
+<div
+  id="diffusion-bg"
+  transition:persist
+  data-tokens={tokens}
+  aria-hidden="true"
+  class="diffusion-bg absolute inset-0 -z-10 overflow-hidden pointer-events-none select-none p-1 sm:p-2 text-[10px] sm:text-xs md:text-sm leading-relaxed"
+></div>
+<script>
+  import { start } from "../scripts/diffusion"
+  start(document.getElementById("diffusion-bg")!)
+</script>
