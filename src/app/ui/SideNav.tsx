@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { projects } from "../projects/projects"
+import { useMovable } from "./MovableBox"
 
 type Node = { name: string; href?: string; active?: boolean; children?: Node[] }
 
@@ -45,6 +46,7 @@ function DropNav({ tree, column, className }: { tree: Node[]; column?: boolean; 
   const pathname = usePathname()
   const [openName, setOpenName] = useState<string | null>(null)
   const ref = useRef<HTMLUListElement>(null)
+  useMovable(ref, { fit: true })
 
   useEffect(() => setOpenName(null), [pathname])
   useEffect(() => {
